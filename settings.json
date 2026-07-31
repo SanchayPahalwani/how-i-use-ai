@@ -1,0 +1,30 @@
+{
+  "model": "claude-fable-5[1m]",
+  "effortLevel": "xhigh",
+  "cleanupPeriodDays": 365,
+  "enabledPlugins": {
+    "superpowers@claude-plugins-official": true,
+    "vercel@claude-plugins-official": true
+  },
+  "permissions": {
+    "additionalDirectories": [
+      "/tmp"
+    ],
+    "allow": [
+      "Bash(pnpm -r test --run)",
+      "Bash(pnpm exec tsc --noEmit)",
+      "Bash(uv run pytest*)",
+      "Bash(uv run ruff check .)",
+      "Bash(gh api *)",
+      "Bash(brew install *)",
+      "Bash(ps -ax)",
+      "Bash(sort -k1,1n)",
+      "Bash(awk '{print $1}')",
+      "Skill(update-config)"
+    ]
+  },
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  }
+}
